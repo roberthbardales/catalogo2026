@@ -28,7 +28,7 @@ class IndexView(TemplateView):
             {'name': 'María Fernanda López', 'role': 'Administradora — Centro Educativo San José', 'text': 'Comprar 30 laptops para nuestro laboratorio nunca fue tan sencillo. Excelente atención postventa.'},
             {'name': 'Ricardo Gálvez', 'role': 'CEO — TechSolutions EIRL', 'text': 'Trabajamos con ellos desde 2024 y siempre cumplen los plazos. Los precios corporativos son muy competitivos.'},
         ]
-        ctx['brands'] = Brand.objects.filter(is_active=True).order_by('name')
+        ctx['brands'] = Brand.objects.filter(is_active=True).order_by('name')[:5]
         return ctx
 
 
