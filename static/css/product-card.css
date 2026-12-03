@@ -189,8 +189,13 @@
     display: flex;
     gap: 1rem;
     overflow-x: auto;
-    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     padding: 0.25rem 0.25rem 0.75rem;
+}
+
+.offer-row::-webkit-scrollbar {
+    display: none;
 }
 
 .offer-card {
