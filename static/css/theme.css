@@ -8,6 +8,7 @@
     --web-border: rgba(15, 23, 42, 0.08);
 
     /* Tema Bootstrap */
+    --bs-body-font-family: 'IBM Plex Sans', system-ui, sans-serif;
     --bs-primary: var(--web-primary);
     --bs-primary-rgb: var(--web-primary-rgb);
     --bs-primary-text-emphasis: var(--web-primary-dark);
@@ -88,7 +89,7 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--bs-body-font-family);
     color: var(--web-ink);
     background:
         radial-gradient(circle at top left, rgba(15, 118, 110, 0.08), transparent 28%),

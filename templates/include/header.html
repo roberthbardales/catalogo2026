@@ -1,4 +1,4 @@
-<div class="announcement-bar text-white py-1" style="font-size:.8rem;background:linear-gradient(135deg,#0f172a 0%,#134e4a 50%,#0f766e 100%);">
+<div class="announcement-bar text-white py-1" style="font-size:.85rem;background:linear-gradient(135deg,#0f172a 0%,#134e4a 50%,#0f766e 100%);">
     <div class="container text-center">
         <i class="fa-solid fa-location-dot me-1"></i>Av. Esperanza Nro. 616 Int. EL09 – ATE – Lima
     </div>
@@ -31,7 +31,7 @@
                     <div class="position-relative">
                         <div class="input-group">
                             <input type="text" id="product-search" class="form-control border-end-0" placeholder="Buscar productos..." autocomplete="off">
-                            <span class="input-group-text bg-white" id="search-btn" role="button"><i class="fas fa-search text-muted"></i></span>
+                            <span class="input-group-text bg-white" id="search-btn" role="button"><i class="fas fa-search text-primary"></i></span>
                         </div>
                         <div id="search-results" class="position-absolute w-100 mt-1 d-none" style="z-index:1050;"></div>
                     </div>
@@ -51,7 +51,7 @@
                     <li class="nav-item position-relative me-1">
                         <a class="nav-link px-lg-2 py-lg-2" href="{% url 'app_quotations:quotation-build' %}" id="cart-link">
                             Cotizar
-                            <span id="cart-badge" class="position-absolute start-100 translate-middle badge rounded-pill bg-danger" style="font-size:0.6rem;top:8px;{% if header_cart_count == 0 %}display:none;{% endif %}">
+                            <span id="cart-badge" class="position-absolute start-100 translate-middle badge rounded-pill bg-danger" style="font-size:0.7rem;top:8px;{% if header_cart_count == 0 %}display:none;{% endif %}">
                                 {{ header_cart_count }}
                             </span>
                         </a>
@@ -102,6 +102,8 @@
 
     .navbar-nav .nav-link {
         position: relative;
+        color: #1e293b;
+        font-weight: 500;
         transition: color 0.2s;
     }
     .navbar-nav .nav-link::after {
@@ -157,14 +159,6 @@
     .dropdown-menu .dropdown-item:focus {
         background-color: rgba(15, 118, 110, 0.1);
         color: #0f766e;
-    }
-
-    #cart-link {
-        font-size: 1.15rem;
-        transition: color 0.2s;
-    }
-    #cart-link:hover {
-        color: #0f766e !important;
     }
 
     @keyframes cart-badge-shake {

@@ -107,13 +107,13 @@
                             </div>
                             <div class="d-flex flex-column gap-1 mt-auto">
                                 {% url 'app_quotations:public-product-detail' product.slug as product_url %}
+                                <button class="btn btn-primary btn-sm w-100 add-to-cart-btn" data-product-id="{{ product.pk }}"><i class="fas fa-plus me-1"></i>Agregar</button>
                                 <a href="https://wa.me/{{ whatsapp_number }}?text=Hola%2C%20quisiera%20cotizar%20{{ product.name|urlencode }}%20(SKU%3A%20{{ product.sku|urlencode }})%20-%20{{ request.scheme }}://{{ request.get_host }}{{ product_url|urlencode }}"
-                                   class="btn btn-success btn-sm w-100"
+                                   class="btn btn-outline-success btn-sm w-100"
                                    target="_blank"
                                    rel="noopener noreferrer">
                                     <i class="fab fa-whatsapp me-1"></i> Cotizar
                                 </a>
-                                <button class="btn btn-outline-primary btn-sm w-100 add-to-cart-btn" data-product-id="{{ product.pk }}"><i class="fas fa-plus me-1"></i>Agregar</button>
                             </div>
                         </div>
                     </div>
@@ -235,8 +235,8 @@
                  + '<h2 class="h6 fw-bold mb-1"><a href="/cotizacion/' + p.slug + '/" class="text-decoration-none text-reset product-name">' + p.name + '</a></h2>'
                  + '<div class="product-price mb-3">' + priceHtml + '</div>'
                  + '<div class="d-flex flex-column gap-1 mt-auto">'
-                 + '<a href="https://wa.me/{{ whatsapp_number }}?text=Hola%2C%20quisiera%20cotizar%20' + encodeURIComponent(p.name) + '%20(SKU%3A%20' + encodeURIComponent(p.sku) + ')" class="btn btn-success btn-sm w-100" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp me-1"></i> Cotizar</a>'
-                 + '<button class="btn btn-outline-primary btn-sm w-100 add-to-cart-btn" data-product-id="' + p.id + '"><i class="fas fa-plus me-1"></i>Agregar</button>'
+                 + '<button class="btn btn-primary btn-sm w-100 add-to-cart-btn" data-product-id="' + p.id + '"><i class="fas fa-plus me-1"></i>Agregar</button>'
+                 + '<a href="https://wa.me/{{ whatsapp_number }}?text=Hola%2C%20quisiera%20cotizar%20' + encodeURIComponent(p.name) + '%20(SKU%3A%20' + encodeURIComponent(p.sku) + ')" class="btn btn-outline-success btn-sm w-100" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp me-1"></i> Cotizar</a>'
                  + '</div></div></div></div>';
         });
         html += '</div>';
@@ -309,14 +309,14 @@
                 }).then(function(r) { return r.json(); }).then(function(data) {
                     if (data.success) {
                         self.innerHTML = '✓ Agregado';
-                        self.classList.remove('btn-outline-primary');
+                        self.classList.remove('btn-primary');
                         self.classList.add('btn-success');
                         if (typeof updateCartBadge === 'function') updateCartBadge(data.count);
                         if (typeof showAddToast === 'function') showAddToast();
                         setTimeout(function() {
                             self.innerHTML = '<i class="fas fa-plus me-1"></i>Agregar';
                             self.classList.remove('btn-success');
-                            self.classList.add('btn-outline-primary');
+                            self.classList.add('btn-primary');
                             self.disabled = false;
                         }, 2000);
                     } else {
