@@ -1,4 +1,5 @@
 {% extends 'home/base_home.html' %}
+{% load price_tags %}
 {% load static %}
 
 {% block title %}Tu cotización | Catálogo 2026{% endblock %}
@@ -13,8 +14,7 @@
 
 <div class="d-flex justify-content-between align-items-center mb-2">
     <div>
-        <div class="section-kicker mb-2">Cotizacion</div>
-
+        <h1 class="h3 fw-bold mb-0">Tu cotización</h1>
     </div>
     <a href="{% url 'app_home:products' %}" class="btn btn-outline-primary btn-sm">
         <i class="fas fa-plus me-1"></i> Seguir agregando
@@ -24,96 +24,75 @@
 {% if cart_items %}
 <div class="row g-4" style="min-height:620px;align-items:flex-start;">
 
-    <div class="col-lg-8">
+    <div class="col-lg-7">
         <div class="card shadow-sm border-0">
-            <div class="card-body p-3">
-                <div class="d-flex border-bottom pb-2 mb-2 text-muted small fw-semibold d-none d-sm-flex">
-                    <div style="flex:1;">Producto</div>
-                    <div style="width:110px;text-align:center;">Cantidad</div>
-                    <div style="width:80px;text-align:end;">Total</div>
-                    <div style="width:24px;"></div>
-                </div>
+            <div class="card-body p-3 p-md-4">
                 <div id="cart-items">
                     {% for item in cart_items %}
-                    <div class="d-sm-flex align-items-center gap-2 py-2 py-sm-1 border-bottom" data-product-id="{{ item.product.pk }}">
-                        <div style="flex:1;min-width:0;" class="d-flex align-items-center gap-2 mb-1 mb-sm-0">
-                            {% if item.product.image_main %}
-                            <img src="{{ item.product.image_main.url }}" alt="" style="width:40px;height:40px;object-fit:contain;border-radius:6px;flex-shrink:0;background:#f8f9fa;" class="d-none d-sm-block">
-                            <img src="{{ item.product.image_main.url }}" alt="" style="width:36px;height:36px;object-fit:contain;border-radius:6px;flex-shrink:0;background:#f8f9fa;" class="d-sm-none">
-                            {% endif %}
-                            <div class="min-w-0">
-                                <div class="fw-semibold text-truncate small">{{ item.product.name }}</div>
-                                <div class="text-muted small d-none d-sm-block">SKU: {{ item.product.sku }} | {{ item.product.brand.name }}</div>
-                            </div>
+                    <div class="cart-row" data-product-id="{{ item.product.pk }}">
+                        <img src="{% if item.product.image_main %}{{ item.product.image_main.url }}{% else %}{% static 'img/no-image.svg' %}{% endif %}" alt="" class="cart-thumb">
+                        <div class="cart-info">
+                            <div class="cart-name fw-semibold">{{ item.product.name }}</div>
+                            <div class="text-muted small">{{ item.product.brand.name }} · SKU: {{ item.product.sku }}</div>
+                            <div class="text-muted small">S/ {{ item.product.effective_price|miles }} c/u</div>
                         </div>
-                        <div class="d-none d-sm-flex align-items-center gap-2">
-                            <div style="width:110px;text-align:center;flex-shrink:0;">
-                                <div class="d-inline-flex align-items-center gap-1">
-                                    <button class="btn btn-sm btn-outline-primary py-0 px-1 qty-down" data-product-id="{{ item.product.pk }}" style="line-height:1.2;font-size:0.8rem;">−</button>
-                                    <span class="fw-semibold small qty-display" style="min-width:22px;text-align:center;">{{ item.quantity }}</span>
-                                    <button class="btn btn-sm btn-outline-primary py-0 px-1 qty-up" data-product-id="{{ item.product.pk }}" style="line-height:1.2;font-size:0.8rem;">+</button>
-                                </div>
+                        <div class="cart-actions">
+                            <div class="d-inline-flex align-items-center gap-2">
+                                <button type="button" class="btn btn-outline-primary cart-btn qty-down" data-product-id="{{ item.product.pk }}" aria-label="Disminuir cantidad">−</button>
+                                <span class="qty-display">{{ item.quantity }}</span>
+                                <button type="button" class="btn btn-outline-primary cart-btn qty-up" data-product-id="{{ item.product.pk }}" aria-label="Aumentar cantidad">+</button>
                             </div>
-                            <div style="width:80px;text-align:end;flex-shrink:0;" class="fw-bold">S/ {{ item.subtotal|floatformat:"0" }}</div>
-                            <div style="width:24px;text-align:center;flex-shrink:0;">
-                                <button class="remove-from-cart btn btn-sm btn-outline-danger py-0 px-1" data-product-id="{{ item.product.pk }}" title="Quitar" style="line-height:1.2;"><i class="fas fa-trash-alt"></i></button>
-                            </div>
-                        </div>
-                        <div class="d-sm-none d-flex align-items-center justify-content-between w-100 bg-light rounded p-2">
-                            <div class="d-inline-flex align-items-center gap-1">
-                                <button class="btn btn-sm btn-outline-primary py-0 px-1 qty-down" data-product-id="{{ item.product.pk }}" style="line-height:1.2;font-size:0.8rem;">−</button>
-                                <span class="fw-semibold small qty-display" style="min-width:22px;text-align:center;">{{ item.quantity }}</span>
-                                <button class="btn btn-sm btn-outline-primary py-0 px-1 qty-up" data-product-id="{{ item.product.pk }}" style="line-height:1.2;font-size:0.8rem;">+</button>
-                            </div>
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="fw-bold small">S/ {{ item.subtotal|floatformat:"0" }}</div>
-                                <button class="remove-from-cart btn btn-sm btn-outline-danger py-0 px-1" data-product-id="{{ item.product.pk }}" title="Quitar" style="line-height:1.2;"><i class="fas fa-trash-alt"></i></button>
-                            </div>
+                            <div class="cart-subtotal fw-bold">S/ {{ item.subtotal|miles }}</div>
+                            <button type="button" class="btn btn-outline-danger cart-btn remove-from-cart" data-product-id="{{ item.product.pk }}" title="Quitar" aria-label="Quitar"><i class="fas fa-trash-alt"></i></button>
                         </div>
                     </div>
                     {% endfor %}
                 </div>
 
-                <div class="d-flex justify-content-between fw-bold fs-4 mt-4 pt-2 border-top">
-                    <span>Total</span>
-                    <span id="cart-grand-total">S/ {{ cart_total|floatformat:"0" }}</span>
+                <div class="d-flex justify-content-between align-items-baseline fw-bold pt-3">
+                    <span class="fs-5">Total</span>
+                    <span class="fs-3 text-primary" id="cart-grand-total">S/ {{ cart_total|miles }}</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-lg-4">
-        <div class="card shadow-sm border-0 sticky-lg-top" style="top: 1rem;">
-            <div class="card-body p-3">
-                <h5 class="fw-bold mb-3 text-center">Ingresa tus datos</h5>
+    <div class="col-lg-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-3 p-md-4">
+                <h2 class="h5 fw-bold mb-3">Ingresa tus datos</h2>
                 <form method="post" action="{% url 'app_quotations:quotation-create-from-cart' %}" id="quotation-form">
                     {% csrf_token %}
                     <div class="mb-2">
-                        <label class="form-label small fw-semibold mb-1">Nombre completo</label>
-                        <input type="text" name="customer_name" class="form-control form-control" required>
+                        <label for="customerName" class="form-label">Nombre completo</label>
+                        <input type="text" id="customerName" name="customer_name" class="form-control" autocomplete="name" required>
                     </div>
-                    <div class="mb-2">
-                        <label class="form-label small fw-semibold mb-1">Correo electrónico</label>
-                        <input type="email" name="customer_email" class="form-control form-control" required>
+                    <div class="row g-2 mb-2">
+                        <div class="col-sm-6">
+                            <label for="customerEmail" class="form-label">Correo</label>
+                            <input type="email" id="customerEmail" name="customer_email" class="form-control" autocomplete="email" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="customerPhone" class="form-label">Teléfono</label>
+                            <input type="tel" id="customerPhone" name="customer_phone" class="form-control" autocomplete="tel" required>
+                        </div>
                     </div>
-                    <div class="mb-2">
-                        <label class="form-label small fw-semibold mb-1">Teléfono</label>
-                        <input type="text" name="customer_phone" class="form-control form-control" required>
+                    <details class="optional-notes mb-3">
+                        <summary>Agregar una nota (opcional)</summary>
+                        <textarea name="notes" class="form-control mt-2" rows="3" aria-label="Notas"></textarea>
+                    </details>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-paper-plane me-2"></i>Enviar cotización
+                        </button>
+                        <a href="#"
+                           id="whatsappBtn"
+                           class="btn btn-outline-success"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp me-2"></i>Cotizar por WhatsApp
+                        </a>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label small fw-semibold mb-1">Notas <span class="text-muted">(opcional)</span></label>
-                        <textarea name="notes" class="form-control form-control-sm" rows="2" placeholder=""></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary btn w-100">
-                        <i class="fas fa-paper-plane me-2"></i> Enviar Cotización
-                    </button>
-                    <a href="#"
-                       id="whatsappBtn"
-                       class="btn btn-success btn w-100 mt-2"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        <i class="fab fa-whatsapp me-2"></i> Cotizar por WhatsApp
-                    </a>
                 </form>
             </div>
         </div>
@@ -228,9 +207,9 @@
             if (items.length) {
                 lines.push('*Productos:*');
                 items.forEach(function(div) {
-                    var nameEl = div.querySelector('.fw-semibold.text-truncate');
+                    var nameEl = div.querySelector('.cart-name');
                     var qtyEl = div.querySelector('.qty-display');
-                    var totalEl = div.querySelector('.fw-bold');
+                    var totalEl = div.querySelector('.cart-subtotal');
                     if (nameEl && qtyEl) {
                         var pName = nameEl.textContent.trim();
                         var pQty = qtyEl.textContent.trim();

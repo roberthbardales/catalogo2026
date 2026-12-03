@@ -25,7 +25,7 @@ class StockMovementForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['product'].queryset = Product.objects.filter(is_active=True).select_related('category', 'brand').order_by('name')
-        self.fields['product'].label_from_instance = lambda obj: f'{obj.name} ({obj.sku}) — S/ {obj.price} — Stock: {obj.stock}'
+        self.fields['product'].label_from_instance = lambda obj: f'{obj.name} ({obj.sku}) — S/ {obj.price:,.0f} — Stock: {obj.stock}'
 
     def clean(self):
         cleaned_data = super().clean()

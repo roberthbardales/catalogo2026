@@ -1,4 +1,5 @@
 {% extends 'users/base_panel.html' %}
+{% load price_tags %}
 
 {% load static %}
 {% block title %}Productos | Catálogo 2026{% endblock %}
@@ -91,9 +92,9 @@
                             <td>{{ product.category }}</td>
                             <td>{{ product.brand }}</td>
                             <td class="text-end">
-                                <span class="{% if product.on_sale %}text-danger fw-bold{% endif %}">S/ {{ product.effective_price|floatformat:"0" }}</span>
+                                <span class="{% if product.on_sale %}text-danger fw-bold{% endif %}">S/ {{ product.effective_price|miles }}</span>
                                 {% if product.on_sale %}
-                                <br><span class="text-decoration-line-through text-muted small">S/ {{ product.price|floatformat:"0" }}</span>
+                                <br><span class="text-decoration-line-through text-muted small">S/ {{ product.price|miles }}</span>
                                 <span class="badge bg-danger ms-1">Oferta</span>
                                 {% endif %}
                             </td>

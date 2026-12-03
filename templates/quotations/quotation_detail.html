@@ -1,4 +1,5 @@
 {% extends 'users/base_panel.html' %}
+{% load price_tags %}
 
 {% block title %}Cotización #{{ quotation.pk }} | Catálogo 2026{% endblock %}
 
@@ -50,8 +51,8 @@
                                 <td>{{ item.product_name }}</td>
                                 <td>{{ item.product_sku }}</td>
                                 <td class="text-center">{{ item.quantity }}</td>
-                                <td class="text-end">S/ {{ item.unit_price|floatformat:"0" }}</td>
-                                <td class="text-end fw-semibold">S/ {{ item.subtotal|floatformat:"0" }}</td>
+                                <td class="text-end">S/ {{ item.unit_price|miles }}</td>
+                                <td class="text-end fw-semibold">S/ {{ item.subtotal|miles }}</td>
                             </tr>
                             {% endfor %}
                         </tbody>
@@ -59,7 +60,7 @@
                             <tr class="table-light fw-bold">
                                 <td colspan="4" class="text-end">Total</td>
                                 <td class="text-end">
-                                    S/ {{ total|floatformat:"0" }}
+                                    S/ {{ total|miles }}
                                 </td>
                             </tr>
                         </tfoot>

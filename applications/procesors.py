@@ -8,7 +8,7 @@ def whatsapp_number(request):
 def categories_processor(request):
     categories = Category.objects.filter(is_active=True).annotate(
         product_count=Count('products', filter=Q(products__is_active=True))
-    ).order_by('name')
+    ).filter(product_count__gt=0).order_by('name')
     return {'nav_categories': categories}
 
 def cart_count_processor(request):

@@ -78,7 +78,7 @@ class ProductsView(ListView):
         ctx['q'] = self.request.GET.get('q', '')
         ctx['categories'] = Category.objects.filter(is_active=True).annotate(
             product_count=Count('products', filter=Q(products__is_active=True))
-        ).order_by('name')
+        ).filter(product_count__gt=0).order_by('name')
         ctx['brands'] = Brand.objects.filter(is_active=True).annotate(
             product_count=Count('products', filter=Q(products__is_active=True))
         ).order_by('name')

@@ -118,8 +118,8 @@ class QuotationCreateFromCartView(FormView):
         total = sum(qty * product.effective_price for product in products for qty in [cart.get(str(product.pk), 0)] if qty > 0)
         rows_html = ''.join(
             f'<tr><td>{p.name}</td><td>{p.sku}</td><td style="text-align:center">{cart.get(str(p.pk), 0)}</td>'
-            f'<td style="text-align:right">S/ {p.effective_price:.0f}</td>'
-            f'<td style="text-align:right">S/ {cart.get(str(p.pk), 0) * p.effective_price:.0f}</td></tr>'
+            f'<td style="text-align:right">S/ {p.effective_price:,.0f}</td>'
+            f'<td style="text-align:right">S/ {cart.get(str(p.pk), 0) * p.effective_price:,.0f}</td></tr>'
             for p in products if cart.get(str(p.pk), 0) > 0
         )
         html = f"""
@@ -135,7 +135,7 @@ class QuotationCreateFromCartView(FormView):
         <tbody>{rows_html}</tbody>
         <tfoot><tr style="font-weight:bold">
         <td colspan="4" style="text-align:right">Total</td>
-        <td style="text-align:right">S/ {total:.0f}</td>
+        <td style="text-align:right">S/ {total:,.0f}</td>
         </tr></tfoot>
         </table>
         """
@@ -226,8 +226,8 @@ class CreateQuotationView(FormView):
         </tr></thead>
         <tbody>
         <tr><td>{product.name}</td><td>{product.sku}</td><td style="text-align:center">{form.cleaned_data['quantity']}</td>
-        <td style="text-align:right">S/ {up:.0f}</td>
-        <td style="text-align:right">S/ {form.cleaned_data['quantity'] * up:.0f}</td></tr>
+        <td style="text-align:right">S/ {up:,.0f}</td>
+        <td style="text-align:right">S/ {form.cleaned_data['quantity'] * up:,.0f}</td></tr>
         </tbody>
         </table>
         """
