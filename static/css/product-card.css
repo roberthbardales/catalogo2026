@@ -1,24 +1,14 @@
 .product-card {
-    transition: all 0.3s ease;
+    transition: border-color 0.2s ease;
     overflow: hidden;
 }
 
 .product-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12) !important;
-    border-color: var(--bs-primary);
+    border-color: var(--web-primary) !important;
 }
 
 .product-card:hover .product-name {
-    color: var(--bs-primary) !important;
-}
-
-.product-card img.card-img-top {
-    transition: transform 0.4s ease;
-}
-
-.product-card:hover img.card-img-top {
-    transform: scale(1.1);
+    color: var(--web-primary) !important;
 }
 
 /* Imagen y precio en tarjetas del catálogo */
@@ -51,6 +41,147 @@
     font-size: 1.15rem;
 }
 
+.product-card .product-price {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Catálogo: filtros */
+.catalog-filters {
+    overflow: hidden;
+}
+
+.catalog-filters .accordion-item {
+    border: 0;
+    border-bottom: 1px solid var(--web-border);
+    border-radius: 0;
+}
+
+.catalog-filters .accordion-button {
+    padding: 0.8rem 1rem;
+    background: transparent;
+    box-shadow: none;
+    color: var(--web-ink);
+    font-weight: 700;
+}
+
+.catalog-filters .accordion-button:focus-visible {
+    box-shadow: inset 0 0 0 3px var(--bs-focus-ring-color);
+}
+
+.catalog-filters .accordion-body {
+    padding: 0 0.5rem 0.6rem;
+}
+
+.filter-list {
+    max-height: 380px;
+    overflow-y: auto;
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.filter-option .form-check-input {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.filter-option:hover,
+.filter-option:has(:checked) {
+    background: var(--web-accent);
+}
+
+.filter-option:has(:checked) {
+    color: var(--web-primary);
+    font-weight: 600;
+}
+
+.filter-clear {
+    width: 100%;
+    padding: 0.7rem;
+    font-size: 0.9rem;
+}
+
+/* En escritorio: columna angosta y opciones juntas (en móvil se mantienen amplias para el dedo) */
+@media (min-width: 992px) {
+    .catalog-sidebar {
+        width: 200px;
+    }
+
+    .catalog-filters .accordion-button {
+        padding: 0.55rem 0.75rem;
+        font-size: 0.95rem;
+    }
+
+    .catalog-filters .accordion-button::after {
+        --bs-accordion-btn-icon-width: 0.9rem;
+        background-size: 0.9rem;
+    }
+
+    .catalog-filters .accordion-body {
+        padding: 0 0.25rem 0.4rem;
+    }
+
+    .filter-option {
+        gap: 0.5rem;
+        padding-block: 0.15rem;
+        font-size: 0.875rem;
+    }
+
+    .filter-clear {
+        padding: 0.45rem;
+    }
+}
+
+/* Catálogo: tarjetas compactas */
+#productGrid .product-media {
+    height: 160px;
+}
+
+#productGrid .product-card .card-body {
+    padding: 0.75rem;
+}
+
+#productGrid .product-card .product-price {
+    flex-direction: row;
+    align-items: baseline;
+}
+
+.whatsapp-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    padding: 0;
+    font-size: 1.2rem;
+}
+
+#productGrid .add-to-cart-btn {
+    white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+    #productGrid .add-to-cart-btn {
+        padding-inline: 0.25rem;
+        font-size: 0.9rem;
+    }
+
+    #productGrid .add-to-cart-btn i {
+        display: none;
+    }
+
+    #productGrid .whatsapp-icon-btn {
+        flex-basis: 40px;
+    }
+}
+
 /* Detalle de producto y cotización */
 /* En móvil: foto, precio y formulario, y al final la descripción */
 .detail-grid {
@@ -74,8 +205,20 @@
 }
 
 .detail-price {
-    font-size: 2rem;
+    font-size: 1.625rem;
     line-height: 1.2;
+}
+
+.detail-title {
+    font-size: 1.375rem;
+}
+
+.detail-heading {
+    font-size: 1.125rem;
+}
+
+#addToCart {
+    font-size: 1.125rem;
 }
 
 .stock-low {
@@ -84,6 +227,27 @@
 
 .qty-group {
     width: 150px;
+}
+
+.detail-photo {
+    justify-content: center;
+    padding: 1rem;
+}
+
+.detail-text p:last-child {
+    margin-bottom: 0;
+}
+
+.direct-quote {
+    border: 1px solid var(--web-border);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+}
+
+.direct-quote summary {
+    cursor: pointer;
+    color: var(--web-primary);
+    font-weight: 600;
 }
 
 .optional-notes summary {
@@ -121,10 +285,69 @@
     margin-left: auto;
 }
 
-.cart-btn {
-    min-width: 38px;
+.cart-name a {
+    color: var(--web-ink);
+    text-decoration: none;
+}
+
+.cart-name a:hover {
+    color: var(--web-primary);
+    text-decoration: underline;
+}
+
+.cart-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--web-border);
+    border-radius: 0.5rem;
+}
+
+.cart-stepper button {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    background: transparent;
+    color: var(--web-primary);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.cart-stepper button:hover {
+    background: var(--web-accent);
+}
+
+.cart-remove {
+    width: 38px;
     height: 38px;
     padding: 0;
+    color: var(--web-muted);
+}
+
+.cart-remove:hover {
+    color: var(--web-sale);
+    background: #fdecec;
+}
+
+#cart-items .cart-row:last-child {
+    border-bottom: 0;
+}
+
+.quote-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--web-border);
+}
+
+/* El resumen acompaña al bajar por una lista larga, si la pantalla es lo bastante alta */
+@media (min-width: 992px) and (min-height: 700px) {
+    .quote-summary {
+        position: sticky;
+        top: 74px;
+    }
 }
 
 .qty-display {
@@ -145,43 +368,70 @@
     }
 }
 
-/* Hero Carousel */
-#heroCarousel .carousel-item::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.1) 100%);
-    pointer-events: none;
+/* Portada */
+.home-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2.25rem;
+    background: #fff;
+    border: 1px solid var(--web-border);
+    border-radius: 0.625rem;
 }
 
-/* z-index: sin esto la capa oscura tapa el texto */
-#heroCarousel .carousel-caption {
-    z-index: 1;
-    left: 10%;
-    right: 10%;
-    bottom: 3.5rem;
-    max-width: 520px;
+.home-banner-text {
+    flex: 1 1 300px;
 }
 
-.hero-img {
-    height: 400px;
+.home-banner h1 {
+    font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+    line-height: 1.1;
+    font-weight: 800;
+    color: var(--web-primary);
+}
+
+.home-banner img {
+    flex: 1 1 260px;
+    min-width: 0;
+    max-width: 100%;
+    height: 280px;
     object-fit: cover;
+    border-radius: 0.5rem;
 }
 
-.hero-title {
-    font-size: 2.25rem;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+.text-balance {
+    text-wrap: balance;
 }
 
-.hero-text {
-    font-size: 1.15rem;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+.brand-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 0.75rem 0.5rem;
+    background: #fff;
+    border: 1px solid var(--web-border);
+    border-radius: 0.625rem;
+    color: var(--web-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.brand-tile:hover {
+    border-color: var(--web-primary);
+}
+
+.brand-tile img {
+    object-fit: contain;
 }
 
 @media (max-width: 767.98px) {
-    .hero-img { height: 300px; }
-    .hero-title { font-size: 1.5rem; }
-    .hero-text { font-size: 1rem; }
+    .home-banner { padding: 1.25rem; }
+    .home-banner img { height: 200px; }
 }
 
 /* Ofertas en tarjetas deslizables */
@@ -205,16 +455,16 @@
 
 /* Footer */
 .footer-custom {
-    background: #0f172a;
+    background: var(--web-ink);
     color: #cbd5e1;
-    --footer-accent: #2dd4bf;
-    padding: 3rem 0 1.25rem;
+    --footer-accent: #6fd28a;
+    padding: 1.75rem 0 1rem;
 }
 
 .footer-custom h5 {
     color: #fff;
     font-weight: 700;
-    margin-bottom: 1rem;
+    margin-bottom: 0.65rem;
     font-size: 0.95rem;
     letter-spacing: 0.3px;
 }
@@ -232,32 +482,22 @@
 }
 
 .footer-links li {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.3rem;
 }
 
 .footer-links a {
     color: #cbd5e1;
     text-decoration: none;
     font-size: 0.85rem;
-    transition: color 0.2s, padding-left 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-}
-
-.footer-links a i {
-    font-size: 0.6rem;
-    color: #94a3b8;
     transition: color 0.2s;
 }
 
 .footer-links a:hover {
     color: var(--footer-accent);
-    padding-left: 3px;
 }
 
-.footer-links a:hover i {
-    color: var(--footer-accent);
+.footer-about {
+    max-width: 46ch;
 }
 
 .footer-contact {
@@ -282,35 +522,9 @@
     text-align: center;
 }
 
-.footer-social {
-    display: flex;
-    gap: 0.6rem;
-    margin-top: 0.5rem;
-}
-
-.footer-social-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.06);
-    color: #94a3b8;
-    text-decoration: none;
-    font-size: 0.9rem;
-    transition: background 0.2s, color 0.2s, transform 0.2s;
-}
-
-.footer-social-icon:hover {
-    background: #0f766e;
-    color: #fff;
-    transform: translateY(-2px);
-}
-
 .footer-custom hr {
     border-color: rgba(255,255,255,0.08);
-    margin: 1.5rem 0;
+    margin: 1rem 0 0.75rem;
 }
 
 .footer-bottom p {
@@ -319,15 +533,22 @@
     color: #94a3b8;
 }
 
-.back-to-top {
-    color: #94a3b8;
-    text-decoration: none;
-    font-size: 0.8rem;
-    transition: color 0.2s;
+.footer-bottom p a {
+    color: #cbd5e1;
 }
 
-.back-to-top:hover {
+.footer-bottom p a:hover {
     color: var(--footer-accent);
+}
+
+.footer-bottom .footer-dev {
+    color: #fff;
+    font-size: 0.82rem;
+}
+
+.footer-bottom .footer-dev a {
+    color: var(--footer-accent);
+    font-weight: 700;
 }
 
 .footer-contact-item a {
@@ -345,9 +566,15 @@
     outline-offset: 2px;
 }
 
-/* Deja libre "Volver arriba" bajo el botón flotante de WhatsApp */
+/* Deja libre la última línea del footer bajo el botón flotante de WhatsApp */
 @media (max-width: 991.98px) {
     .footer-custom {
         padding-bottom: 6rem;
+    }
+
+    .footer-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 1rem;
     }
 }

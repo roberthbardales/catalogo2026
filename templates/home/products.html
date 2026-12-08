@@ -13,32 +13,32 @@
 {% csrf_token %}
 <div class="d-flex justify-content-between align-items-center mb-1">
     <div>
-        <div class="section-kicker mb-1">Inicio / Productos</div>
+        <h1 class="section-title my-2">Productos</h1>
     </div>
 </div>
 
 <div class="row g-4">
 
     {# --- Sidebar: accordion Marcas / Categorías con checkboxes --- #}
-    <aside class="col-lg-3">
+    <aside class="col-12 col-lg-auto catalog-sidebar">
         <button class="btn btn-outline-primary w-100 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#filterPanel" aria-controls="filterPanel" aria-expanded="false">
             <i class="fas fa-filter me-1"></i>Filtros <span id="filterCount" class="badge bg-primary ms-1 d-none"></span>
         </button>
-        <div class="card shadow-sm border-0 collapse d-lg-block mt-2 mt-lg-0" id="filterPanel">
-            <div class="card-body py-2 px-3">
+        <div class="card shadow-sm border-0 collapse d-lg-block mt-2 mt-lg-0 catalog-filters" id="filterPanel">
+            <div class="card-body p-0">
                 <div class="accordion" id="filterAccordion">
                     <div class="accordion-item border-0">
                         <h2 class="accordion-header">
-                            <button class="accordion-button small fw-semibold py-2 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCategories" aria-expanded="true" style="background:transparent;box-shadow:none;">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCategories" aria-expanded="true">
                                 Categorías
                             </button>
                         </h2>
                         <div id="collapseCategories" class="accordion-collapse collapse show" data-bs-parent="#filterAccordion">
-                            <div class="accordion-body py-1 px-0">
-                                <div class="list-group list-group-flush" style="max-height:300px;overflow-y:auto;">
+                            <div class="accordion-body">
+                                <div class="filter-list">
                                     {% for cat in categories %}
-                                    <label class="list-group-item d-flex align-items-center py-1 small border-0 px-0">
-                                        <input type="checkbox" class="form-check-input me-2 filter-check" data-type="category" value="{{ cat.id }}"
+                                    <label class="filter-option">
+                                        <input type="checkbox" class="form-check-input filter-check" data-type="category" value="{{ cat.id }}"
                                             {% if cat.id|stringformat:"s" in selected_categories %}checked{% endif %}>
                                         {{ cat.name }}
                                     </label>
@@ -49,16 +49,16 @@
                     </div>
                     <div class="accordion-item border-0">
                         <h2 class="accordion-header">
-                            <button class="accordion-button small fw-semibold py-2 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBrands" aria-expanded="true" style="background:transparent;box-shadow:none;">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBrands" aria-expanded="true">
                                 Marcas
                             </button>
                         </h2>
                         <div id="collapseBrands" class="accordion-collapse collapse show" data-bs-parent="#filterAccordion">
-                            <div class="accordion-body py-1 px-0">
-                                <div class="list-group list-group-flush" style="max-height:300px;overflow-y:auto;">
+                            <div class="accordion-body">
+                                <div class="filter-list">
                                     {% for brd in brands %}
-                                    <label class="list-group-item d-flex align-items-center py-1 small border-0 px-0">
-                                        <input type="checkbox" class="form-check-input me-2 filter-check" data-type="brand" value="{{ brd.id }}"
+                                    <label class="filter-option">
+                                        <input type="checkbox" class="form-check-input filter-check" data-type="brand" value="{{ brd.id }}"
                                             {% if brd.id|stringformat:"s" in selected_brands %}checked{% endif %}>
                                         {{ brd.name }}
                                     </label>
@@ -68,13 +68,13 @@
                         </div>
                     </div>
                 </div>
-                <button id="clearFilters" class="btn btn-sm btn-outline-secondary w-100 mt-2 small">Limpiar filtros</button>
+                <button id="clearFilters" type="button" class="btn btn-link filter-clear">Limpiar filtros</button>
             </div>
         </div>
     </aside>
 
     {# --- Products area --- #}
-    <section class="col-lg-9">
+    <section class="col-12 col-lg">
         <div id="productGrid">
             {% if products %}
             <div class="row g-2 g-md-3 row-cols-2 row-cols-md-3 row-cols-lg-4" id="productCards">
@@ -91,7 +91,7 @@
                         </div>
                         <div class="card-body d-flex flex-column">
                             <div class="d-flex justify-content-between align-items-start mb-2">
-                                <span class="badge bg-primary">{{ product.brand.name }}</span>
+                                <span class="small text-muted">{{ product.brand.name }}</span>
                                 {% if product.stock == 0 %}
                                 <span class="badge bg-danger">Sin stock</span>
                                 {% elif product.stock <= 5 %}
@@ -99,20 +99,20 @@
                                 {% endif %}
                             </div>
                             <h2 class="h6 fw-bold mb-1"><a href="{% url 'app_quotations:public-product-detail' product.slug %}" class="text-decoration-none text-reset product-name">{{ product.name }}</a></h2>
-                            <div class="product-price mb-3">
+                            <div class="product-price mb-2">
                                 <span class="product-price-now fw-bold {% if product.on_sale %}text-danger{% else %}text-primary{% endif %}">S/ {{ product.effective_price|miles }}</span>
                                 {% if product.on_sale %}
                                 <span class="text-decoration-line-through text-muted small">S/ {{ product.price|miles }}</span>
                                 {% endif %}
                             </div>
-                            <div class="d-flex flex-column gap-1 mt-auto">
+                            <div class="d-flex gap-2 mt-auto">
                                 {% url 'app_quotations:public-product-detail' product.slug as product_url %}
-                                <button class="btn btn-primary btn-sm w-100 add-to-cart-btn" data-product-id="{{ product.pk }}"><i class="fas fa-plus me-1"></i>Agregar</button>
+                                <button class="btn btn-primary flex-grow-1 add-to-cart-btn" data-product-id="{{ product.pk }}"><i class="fas fa-plus me-1"></i>Agregar</button>
                                 <a href="https://wa.me/{{ whatsapp_number }}?text=Hola%2C%20quisiera%20cotizar%20{{ product.name|urlencode }}%20(SKU%3A%20{{ product.sku|urlencode }})%20-%20{{ request.scheme }}://{{ request.get_host }}{{ product_url|urlencode }}"
-                                   class="btn btn-outline-success btn-sm w-100"
+                                   class="btn btn-outline-success whatsapp-icon-btn" title="Consultar por WhatsApp" aria-label="Consultar por WhatsApp"
                                    target="_blank"
                                    rel="noopener noreferrer">
-                                    <i class="fab fa-whatsapp me-1"></i> Cotizar
+                                   <i class="fab fa-whatsapp"></i>
                                 </a>
                             </div>
                         </div>
@@ -231,12 +231,12 @@
             html += '<div class="col"><div class="card h-100 shadow-sm product-card">'
                  + img
                  + '<div class="card-body d-flex flex-column">'
-                 + '<div class="d-flex justify-content-between align-items-start mb-2"><span class="badge bg-primary">' + p.brand_name + '</span>' + stockBadge + '</div>'
+                 + '<div class="d-flex justify-content-between align-items-start mb-2"><span class="small text-muted">' + p.brand_name + '</span>' + stockBadge + '</div>'
                  + '<h2 class="h6 fw-bold mb-1"><a href="/cotizacion/' + p.slug + '/" class="text-decoration-none text-reset product-name">' + p.name + '</a></h2>'
-                 + '<div class="product-price mb-3">' + priceHtml + '</div>'
-                 + '<div class="d-flex flex-column gap-1 mt-auto">'
-                 + '<button class="btn btn-primary btn-sm w-100 add-to-cart-btn" data-product-id="' + p.id + '"><i class="fas fa-plus me-1"></i>Agregar</button>'
-                 + '<a href="https://wa.me/{{ whatsapp_number }}?text=Hola%2C%20quisiera%20cotizar%20' + encodeURIComponent(p.name) + '%20(SKU%3A%20' + encodeURIComponent(p.sku) + ')" class="btn btn-outline-success btn-sm w-100" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp me-1"></i> Cotizar</a>'
+                 + '<div class="product-price mb-2">' + priceHtml + '</div>'
+                 + '<div class="d-flex gap-2 mt-auto">'
+                 + '<button class="btn btn-primary flex-grow-1 add-to-cart-btn" data-product-id="' + p.id + '"><i class="fas fa-plus me-1"></i>Agregar</button>'
+                 + '<a href="https://wa.me/{{ whatsapp_number }}?text=Hola%2C%20quisiera%20cotizar%20' + encodeURIComponent(p.name) + '%20(SKU%3A%20' + encodeURIComponent(p.sku) + ')" class="btn btn-outline-success whatsapp-icon-btn" title="Consultar por WhatsApp" aria-label="Consultar por WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>'
                  + '</div></div></div></div>';
         });
         html += '</div>';

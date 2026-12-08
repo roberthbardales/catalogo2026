@@ -1,6 +1,7 @@
 {% extends 'home/base_home.html' %}
 {% load price_tags %}
 {% load static %}
+{% load l10n %}
 
 {% block title %}{{ product.name }} | Catálogo 2026{% endblock %}
 
@@ -20,7 +21,7 @@
     <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="{% url 'app_home:index' %}">Inicio</a></li>
         <li class="breadcrumb-item"><a href="{% url 'app_home:products' %}">Productos</a></li>
-        <li class="breadcrumb-item"><a href="{% url 'app_home:products' %}?category={{ product.category.pk }}">{{ product.category.name }}</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'app_home:products' %}?categories={{ product.category.pk }}">{{ product.category.name }}</a></li>
         <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
     </ol>
 </nav>
@@ -53,10 +54,10 @@
                 {% endfor %}
             </div>
             {% endif %}
-            <div class="card shadow-sm border-0 flex-grow-1">
+            <div class="card shadow-sm border-0 flex-grow-1 detail-photo">
                 <img src="{% if main_image %}{{ main_image.url }}{% else %}{% static 'img/no-image.svg' %}{% endif %}"
                      class="card-img-top" alt="{{ product.name }}"
-                     id="mainImage" style="cursor:pointer;max-height:450px;object-fit:contain"
+                     id="mainImage" style="cursor:zoom-in;max-height:420px;object-fit:contain"
                      data-bs-toggle="modal" data-bs-target="#imageModal">
             </div>
         </div>
@@ -66,42 +67,25 @@
     </div>
 
     <div class="detail-description">
-        {# --- Description / Specs card --- #}
         <div class="card shadow-sm border-0">
-            <div class="card-body p-3">
-                <ul class="nav nav-tabs mb-2" id="productTabs" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="desc-tab" data-bs-toggle="tab" data-bs-target="#desc" type="button" role="tab">Descripción</button>
-                    </li>
-                    {% with specs=product.specifications.all %}
-                    {% if specs %}
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs" type="button" role="tab">Especificaciones técnicas</button>
-                    </li>
-                    {% endif %}
-                    {% endwith %}
-                </ul>
-                <div class="tab-content" id="productTabsContent">
-                    <div class="tab-pane fade show active" id="desc" role="tabpanel">
-                        <p class="mb-0">{{ product.description|default:"Sin descripción"|linebreaks }}</p>
-                    </div>
-                    {% with specs=product.specifications.all %}
-                    {% if specs %}
-                    <div class="tab-pane fade" id="specs" role="tabpanel">
-                        <table class="table table-bordered mb-0">
-                            <tbody>
-                                {% for spec in specs %}
-                                <tr>
-                                    <th class="w-25 bg-light">{{ spec.key }}</th>
-                                    <td>{{ spec.value }}</td>
-                                </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                    {% endif %}
-                    {% endwith %}
-                </div>
+            <div class="card-body p-3 p-md-4">
+                <h2 class="detail-heading fw-bold mb-2">Descripción</h2>
+                <div class="detail-text">{{ product.description|default:"Sin descripción"|linebreaks }}</div>
+                {% with specs=product.specifications.all %}
+                {% if specs %}
+                <h2 class="detail-heading fw-bold mt-4 mb-2">Especificaciones técnicas</h2>
+                <table class="table mb-0">
+                    <tbody>
+                        {% for spec in specs %}
+                        <tr>
+                            <th scope="row" class="w-25">{{ spec.key }}</th>
+                            <td>{{ spec.value }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% endif %}
+                {% endwith %}
             </div>
         </div>
     </div>
@@ -110,10 +94,10 @@
         <div class="card shadow-sm border-0">
             <div class="card-body p-3 p-md-4">
                 <div class="d-flex align-items-center gap-2 mb-2">
-                    <span class="badge bg-primary">{{ product.brand.name }}</span>
+                    <span class="text-muted fw-semibold">{{ product.brand.name }}</span>
                     {% if product.on_sale %}<span class="badge bg-danger">Oferta</span>{% endif %}
                 </div>
-                <h1 class="h3 fw-bold mb-1">{{ product.name }}</h1>
+                <h1 class="detail-title fw-bold mb-1">{{ product.name }}</h1>
                 <p class="text-muted small mb-3">SKU: {{ product.sku }}</p>
 
                 <div class="product-price mb-1">
@@ -134,19 +118,36 @@
 
                 <hr class="my-3">
 
-                <h2 class="h5 fw-bold mb-3">Solicita tu cotización</h2>
-                <form method="post" action="{% url 'app_quotations:quotation-create' %}">
-                    {% csrf_token %}
-                    <input type="hidden" name="product_id" value="{{ product.pk }}">
-
-                    <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+                    <div class="d-flex align-items-center gap-3">
                         <label for="qtyInput" class="form-label mb-0">Cantidad</label>
                         <div class="input-group qty-group">
                             <button type="button" class="btn btn-outline-secondary" aria-label="Disminuir cantidad" onclick="var i=this.parentNode.querySelector('input');if(parseInt(i.value)>1){i.stepDown();i.dispatchEvent(new Event('change'))}">−</button>
-                            <input type="number" name="quantity" class="form-control text-center fw-bold" min="1" value="1" id="qtyInput" required>
+                            <input type="number" name="quantity" form="directForm" class="form-control text-center fw-bold" min="1" value="1" id="qtyInput" required>
                             <button type="button" class="btn btn-outline-secondary" aria-label="Aumentar cantidad" onclick="var i=this.parentNode.querySelector('input');i.stepUp();i.dispatchEvent(new Event('change'))">+</button>
                         </div>
                     </div>
+                    <div class="text-end ms-auto">
+                        <div class="small text-muted">Total</div>
+                        <div class="fs-5 fw-bold">S/ <span id="totalDisplay">{{ product.effective_price|miles }}</span></div>
+                    </div>
+                </div>
+
+                {% with product_key=product.pk|stringformat:"s" %}
+                <div class="d-grid">
+                    <button type="button" class="btn btn-cta btn-lg" id="addToCart" data-product-id="{{ product.pk }}" data-price="{{ product.effective_price|unlocalize }}"
+                            data-in-cart="{% for key, qty in request.session.quotation_cart.items %}{% if key == product_key %}{{ qty }}{% endif %}{% endfor %}">
+                        <i class="fas fa-plus me-2"></i>Agregar a cotización
+                    </button>
+                </div>
+                {% endwith %}
+                <p class="small text-center mt-2 mb-0" id="cartStatus" role="status"></p>
+
+                <details class="direct-quote mt-3">
+                    <summary>Cotizar solo este producto</summary>
+                    <form method="post" action="{% url 'app_quotations:quotation-create' %}" id="directForm" class="pt-3">
+                        {% csrf_token %}
+                        <input type="hidden" name="product_id" value="{{ product.pk }}">
 
                     <div class="mb-2">
                         <label for="customerName" class="form-label">Nombre completo</label>
@@ -169,18 +170,22 @@
                         <textarea name="notes" class="form-control mt-2" rows="3" aria-label="Notas"></textarea>
                     </details>
 
-                    <div class="d-grid gap-2">
-                        <button type="submit" class="btn btn-primary btn-lg">
-                            <i class="fas fa-paper-plane me-2"></i>Enviar cotización
-                        </button>
-                        <a href="https://wa.me/{{ whatsapp_number }}?text=Hola%2C%20quisiera%20cotizar%20{{ product.name|urlencode }}%20(SKU%3A%20{{ product.sku|urlencode }})"
-                           class="btn btn-outline-success"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            <i class="fab fa-whatsapp me-2"></i>Consultar por WhatsApp
-                        </a>
-                    </div>
-                </form>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane me-2"></i>Enviar cotización
+                            </button>
+                        </div>
+                    </form>
+                </details>
+
+                <div class="d-grid mt-3">
+                    <a href="https://wa.me/{{ whatsapp_number }}?text=Hola%2C%20quisiera%20cotizar%20{{ product.name|urlencode }}%20(SKU%3A%20{{ product.sku|urlencode }})"
+                       class="btn btn-outline-success"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp me-2"></i>Consultar por WhatsApp
+                    </a>
+                </div>
             </div>
         </div>
     </div>
@@ -191,10 +196,9 @@
 <section>
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
-            <div class="section-kicker mb-0">Relacionados</div>
-            <h2 class="h3 fw-bold mb-0">Productos similares</h2>
+            <h2 class="detail-title fw-bold mb-0">Productos similares</h2>
         </div>
-        <a href="{% url 'app_home:products' %}?category={{ product.category.pk }}" class="btn btn-outline-primary">Ver todo</a>
+        <a href="{% url 'app_home:products' %}?categories={{ product.category.pk }}" class="btn btn-outline-primary">Ver todo</a>
     </div>
     <div class="row g-3">
         {% for rel in related_products %}
@@ -265,16 +269,61 @@
 document.addEventListener('DOMContentLoaded', function() {
     var qtyInput = document.getElementById('qtyInput');
     var totalDisplay = document.getElementById('totalDisplay');
-    var unitPrice = parseFloat(document.getElementById('unitPrice').textContent.replace(/,/g, ''));
+    var addButton = document.getElementById('addToCart');
+    var cartStatus = document.getElementById('cartStatus');
+    var unitPrice = parseFloat(addButton.dataset.price);
+    var inCart = parseInt(addButton.dataset.inCart) || 0;
+    var addLabel = addButton.innerHTML;
 
-    function updateTotal() {
-        var qty = parseInt(qtyInput.value) || 1;
-        if (totalDisplay) totalDisplay.textContent = Math.round(qty * unitPrice).toLocaleString('en-US');
+    function quantity() {
+        return Math.max(parseInt(qtyInput.value) || 1, 1);
     }
 
+    function updateTotal() {
+        totalDisplay.textContent = Math.round(quantity() * unitPrice).toLocaleString('en-US');
+    }
+
+    function showInCart() {
+        cartStatus.className = 'small text-center mt-2 mb-0';
+        cartStatus.innerHTML = inCart
+            ? 'Tienes ' + inCart + ' en tu cotización. <a href="{% url 'app_quotations:quotation-build' %}">Ver cotización</a>'
+            : '';
+    }
+
+    addButton.addEventListener('click', function() {
+        var total = inCart + quantity();
+        addButton.disabled = true;
+        addButton.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Agregando…';
+
+        fetch('/cotizacion/cart/toggle/' + addButton.dataset.productId + '/', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': document.querySelector('#directForm [name=csrfmiddlewaretoken]').value,
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: 'action=set&quantity=' + total
+        }).then(function(r) {
+            if (!r.ok) throw new Error(r.status);
+            return r.json();
+        }).then(function(data) {
+            inCart = total;
+            showInCart();
+            if (window.updateCartBadge) window.updateCartBadge(data.count);
+            if (window.showAddToast) window.showAddToast();
+        }).catch(function() {
+            cartStatus.className = 'small text-center mt-2 mb-0 text-danger';
+            cartStatus.textContent = 'No se pudo agregar. Inténtalo de nuevo.';
+        }).finally(function() {
+            addButton.disabled = false;
+            addButton.innerHTML = addLabel;
+        });
+    });
+
     qtyInput.addEventListener('change', updateTotal);
-    qtyInput.addEventListener('keyup', updateTotal);
+    qtyInput.addEventListener('input', updateTotal);
     updateTotal();
+    showInCart();
 
     // Lightbox sync
     var imageModal = document.getElementById('imageModal');

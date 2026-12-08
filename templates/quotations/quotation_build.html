@@ -12,55 +12,60 @@
 {% block content %}
 {% csrf_token %}
 
-<div class="d-flex justify-content-between align-items-center mb-2">
-    <div>
-        <h1 class="h3 fw-bold mb-0">Tu cotización</h1>
-    </div>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 fw-bold mb-0">Tu cotización</h1>
+    {% if cart_items %}
     <a href="{% url 'app_home:products' %}" class="btn btn-outline-primary btn-sm">
         <i class="fas fa-plus me-1"></i> Seguir agregando
     </a>
+    {% endif %}
 </div>
 
 {% if cart_items %}
-<div class="row g-4" style="min-height:620px;align-items:flex-start;">
+<div class="row g-3 mb-4">
 
     <div class="col-lg-7">
         <div class="card shadow-sm border-0">
-            <div class="card-body p-3 p-md-4">
+            <div class="card-body px-3 px-md-4 py-1">
                 <div id="cart-items">
                     {% for item in cart_items %}
                     <div class="cart-row" data-product-id="{{ item.product.pk }}">
-                        <img src="{% if item.product.image_main %}{{ item.product.image_main.url }}{% else %}{% static 'img/no-image.svg' %}{% endif %}" alt="" class="cart-thumb">
+                        <a href="{% url 'app_quotations:public-product-detail' item.product.slug %}" tabindex="-1" aria-hidden="true">
+                            <img src="{% if item.product.image_main %}{{ item.product.image_main.url }}{% else %}{% static 'img/no-image.svg' %}{% endif %}" alt="" class="cart-thumb">
+                        </a>
                         <div class="cart-info">
-                            <div class="cart-name fw-semibold">{{ item.product.name }}</div>
+                            <div class="cart-name fw-semibold"><a href="{% url 'app_quotations:public-product-detail' item.product.slug %}">{{ item.product.name }}</a></div>
                             <div class="text-muted small">{{ item.product.brand.name }} · SKU: {{ item.product.sku }}</div>
                             <div class="text-muted small">S/ {{ item.product.effective_price|miles }} c/u</div>
                         </div>
                         <div class="cart-actions">
-                            <div class="d-inline-flex align-items-center gap-2">
-                                <button type="button" class="btn btn-outline-primary cart-btn qty-down" data-product-id="{{ item.product.pk }}" aria-label="Disminuir cantidad">−</button>
+                            <div class="cart-stepper">
+                                <button type="button" class="qty-down" data-product-id="{{ item.product.pk }}" aria-label="Disminuir cantidad">−</button>
                                 <span class="qty-display">{{ item.quantity }}</span>
-                                <button type="button" class="btn btn-outline-primary cart-btn qty-up" data-product-id="{{ item.product.pk }}" aria-label="Aumentar cantidad">+</button>
+                                <button type="button" class="qty-up" data-product-id="{{ item.product.pk }}" aria-label="Aumentar cantidad">+</button>
                             </div>
                             <div class="cart-subtotal fw-bold">S/ {{ item.subtotal|miles }}</div>
-                            <button type="button" class="btn btn-outline-danger cart-btn remove-from-cart" data-product-id="{{ item.product.pk }}" title="Quitar" aria-label="Quitar"><i class="fas fa-trash-alt"></i></button>
+                            <button type="button" class="btn cart-remove remove-from-cart" data-product-id="{{ item.product.pk }}" title="Quitar" aria-label="Quitar {{ item.product.name }}"><i class="fas fa-trash-alt"></i></button>
                         </div>
                     </div>
                     {% endfor %}
-                </div>
-
-                <div class="d-flex justify-content-between align-items-baseline fw-bold pt-3">
-                    <span class="fs-5">Total</span>
-                    <span class="fs-3 text-primary" id="cart-grand-total">S/ {{ cart_total|miles }}</span>
                 </div>
             </div>
         </div>
     </div>
 
     <div class="col-lg-5">
-        <div class="card shadow-sm border-0">
+        <div class="card shadow-sm border-0 quote-summary">
             <div class="card-body p-3 p-md-4">
-                <h2 class="h5 fw-bold mb-3">Ingresa tus datos</h2>
+                <div class="quote-total">
+                    <div>
+                        <div class="fs-5 fw-bold">Total</div>
+                        <div class="text-muted small">{{ cart_items|length }} producto{{ cart_items|length|pluralize }}, {{ cart_count }} unidad{{ cart_count|pluralize:"es" }}</div>
+                    </div>
+                    <div class="fs-3 fw-bold text-primary text-nowrap" id="cart-grand-total">S/ {{ cart_total|miles }}</div>
+                </div>
+
+                <h2 class="h6 fw-bold mb-3">¿A dónde te la enviamos?</h2>
                 <form method="post" action="{% url 'app_quotations:quotation-create-from-cart' %}" id="quotation-form">
                     {% csrf_token %}
                     <div class="mb-2">
@@ -82,7 +87,7 @@
                         <textarea name="notes" class="form-control mt-2" rows="3" aria-label="Notas"></textarea>
                     </details>
                     <div class="d-grid gap-2">
-                        <button type="submit" class="btn btn-primary btn-lg">
+                        <button type="submit" class="btn btn-cta btn-lg" id="sendQuote">
                             <i class="fas fa-paper-plane me-2"></i>Enviar cotización
                         </button>
                         <a href="#"
@@ -101,17 +106,12 @@
 </div>
 
 {% else %}
-<div class="row justify-content-center" style="min-height:520px;">
-    <div class="col-lg-6">
-        <div class="card shadow-sm border-0">
-            <div class="card-body text-center py-5">
-                <i class="fas fa-shopping-cart d-block fs-1 mb-3 text-secondary"></i>
-                <p class="text-muted mb-3">No has agregado productos todavía.</p>
-                <a href="{% url 'app_home:products' %}" class="btn btn-primary">
-                    <i class="fas fa-plus me-1"></i> Agregar productos
-                </a>
-            </div>
-        </div>
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body text-center py-5">
+        <i class="fas fa-file-invoice d-block fs-1 mb-3 text-primary"></i>
+        <h2 class="h5 fw-bold">Tu cotización está vacía</h2>
+        <p class="text-muted mb-3">Agrega productos y envíanos tu solicitud.</p>
+        <a href="{% url 'app_home:products' %}" class="btn btn-primary">Ver productos</a>
     </div>
 </div>
 {% endif %}
@@ -180,7 +180,39 @@
         });
     });
 
+    var form = document.getElementById('quotation-form');
+    var DRAFT_KEY = 'quotationDraft';
+
+    if (form) {
+        var fields = form.querySelectorAll('[name^=customer_], [name=notes]');
+        var draft = {};
+        try { draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY)) || {}; } catch (e) {}
+
+        fields.forEach(function(field) {
+            if (draft[field.name]) field.value = draft[field.name];
+            field.addEventListener('input', function() {
+                draft[field.name] = field.value;
+                try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch (e) {}
+            });
+        });
+        if (draft.notes) form.querySelector('.optional-notes').open = true;
+
+        var sendBtn = document.getElementById('sendQuote');
+        var sendLabel = sendBtn.innerHTML;
+        form.addEventListener('submit', function() {
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Enviando…';
+        });
+        window.addEventListener('pageshow', function() {
+            sendBtn.disabled = false;
+            sendBtn.innerHTML = sendLabel;
+        });
+    }
+
     var modalEl = document.getElementById('sentModal');
+    if (modalEl) {
+        try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    }
     if (modalEl) {
         var modal = new bootstrap.Modal(modalEl);
         modal.show();

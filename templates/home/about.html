@@ -14,18 +14,24 @@
     transform: translateY(-3px);
     box-shadow: 0 .5rem 1rem rgba(0,0,0,.12) !important;
 }
+.contact-link {
+    display: inline-block;
+    padding: .2rem 0;
+    overflow-wrap: anywhere;
+}
 </style>
 {% endblock %}
 
 {% block content %}
 
-<div class="rounded-4 overflow-hidden mb-4" style="background:linear-gradient(135deg,#0f172a 0%,#134e4a 50%,#0f766e 100%);">
-    <div class="p-4 p-md-5 text-white">
+<div class="rounded-4 overflow-hidden mb-4" style="background:var(--web-primary);">
+    <div class="p-4 text-white">
         <div class="row align-items-center g-3">
             <div class="col-lg-7">
-                <h1 class="display-6 fw-bold mb-2">Solutions Mech Perú</h1>
-                <p class="lead mb-0 opacity-90">Tecnología e innovación para la industria</p>
+                <h1 class="h2 fw-bold mb-1">Solutions Mech Perú</h1>
+                <p class="mb-0 opacity-90">Tecnología e innovación para la industria</p>
             </div>
+            {% if total_products %}
             <div class="col-lg-5">
                 <div class="d-flex gap-4 justify-content-lg-end">
                     <div class="text-center px-3">
@@ -38,12 +44,12 @@
                     </div>
                 </div>
             </div>
+            {% endif %}
         </div>
     </div>
 </div>
 
 <div class="mb-4">
-    <div class="section-kicker mb-2">Nosotros</div>
     <h2 class="h4 fw-bold mb-3">¿Quiénes somos?</h2>
     <p class="text-muted mb-4">
         Solutions Mech Perú es una empresa nacional en crecimiento, enfocada en facilitar la
@@ -108,7 +114,10 @@
 
 <div class="mb-4">
     <h2 class="h4 fw-bold mb-3"><i class="fas fa-phone me-2 text-primary"></i>Contacto y ubicación</h2>
-    <p class="text-muted mb-4">Estamos disponibles para consultas sobre repuestos, equipos, consumibles, automatización y control.</p>
+    <p class="text-muted mb-3">Estamos disponibles para consultas sobre repuestos, equipos, consumibles, automatización y control.</p>
+    <a href="https://wa.me/{{ whatsapp_number }}?text=Hola%2C%20quisiera%20hacer%20una%20consulta" class="btn btn-cta btn-lg mb-4" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp me-2"></i>Escríbenos por WhatsApp
+    </a>
     <div class="row g-3">
         <div class="col-lg-7">
             <div class="row g-3">
@@ -119,8 +128,8 @@
                                 <i class="fas fa-envelope text-primary" style="font-size:1.25rem"></i>
                             </div>
                             <h3 class="h6 fw-bold">Email</h3>
-                            <p class="small text-muted mb-1">solutionsmech05@gmail.com</p>
-                            <p class="small text-muted mb-0">mechsolutionsperu@gmail.com</p>
+                            <p class="small mb-1"><a href="mailto:solutionsmech05@gmail.com" class="contact-link">solutionsmech05@gmail.com</a></p>
+                            <p class="small mb-0"><a href="mailto:mechsolutionsperu@gmail.com" class="contact-link">mechsolutionsperu@gmail.com</a></p>
                         </div>
                     </div>
                 </div>
@@ -131,8 +140,8 @@
                                 <i class="fas fa-phone text-primary" style="font-size:1.25rem"></i>
                             </div>
                             <h3 class="h6 fw-bold">Teléfono</h3>
-                            <p class="small text-muted mb-1">+51 963 137 017</p>
-                            <p class="small text-muted mb-0">+51 976 295 396</p>
+                            <p class="small mb-1"><a href="tel:+51963137017" class="contact-link">+51 963 137 017</a></p>
+                            <p class="small mb-0"><a href="tel:+51976295396" class="contact-link">+51 976 295 396</a></p>
                         </div>
                     </div>
                 </div>
@@ -154,7 +163,8 @@
                                 <i class="fas fa-clock text-primary" style="font-size:1.25rem"></i>
                             </div>
                             <h3 class="h6 fw-bold">Horario</h3>
-                            <p class="small text-muted mb-0">Lun – Vie, 9:00 a 18:00</p>
+                            <p class="small text-muted mb-1">Lun – Vie, 9:00 a 18:00</p>
+                            <p class="small text-muted mb-0">Sábado, 9:00 a 13:00</p>
                         </div>
                     </div>
                 </div>
