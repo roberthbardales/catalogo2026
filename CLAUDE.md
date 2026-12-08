@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Historial de cambios y decisiones de diseño (partes pueden estar desactualizadas; ante conflicto manda el código): @AGENTS.md
+`README.md` puede estar desactualizado; ante conflicto manda el código.
 
 ## Proyecto
 
@@ -53,8 +53,8 @@ El rol está en `User.occupation` (`'0'` Administrador, `'1'` Ventas, `'2'` Clie
 ### Flujos que cruzan varios archivos
 
 - **Carrito**: `request.session['quotation_cart']` es `{str(product_id): cantidad}`. Lo modifica `QuotationCartToggleView` (acciones `add`, `decrement`, `remove`, `set`), llamado con `fetch` desde `home/index.html`, `home/products.html` y `quotation_build.html`. El badge del header sale de `cart_count_processor`.
-- **Cotizaciones**: hay dos caminos de creación, `QuotationCreateFromCartView` (carrito) y `CreateQuotationView` (un solo producto). Cada uno arma su propio HTML de email dentro de `quotations/views.py`, con el destinatario interno escrito en el código; un cambio al correo se hace en ambos. `QuotationItem` guarda copia de nombre, SKU y precio. La confirmación se señala distinto en cada camino: query string (`?sent=1&email=`) en el carrito, sesión (`quotation_sent`) en el detalle.
-- **Precios**: usar `Product.effective_price` (respeta `sale_price`), no `price`. Las respuestas JSON de `home/views.py` se serializan a mano, así que un campo nuevo no aparece solo.
+- **Cotizaciones**: hay dos caminos de creación, `QuotationCreateFromCartView` (carrito) y `CreateQuotationView` (un solo producto). Cada uno arma su propio HTML de email dentro de `quotations/views.py`, con el destinatario interno escrito en el código; un cambio al correo se hace en ambos. Ese HTML es un f-string: todo dato de texto que se inserte va con `escape()`. `QuotationItem` guarda copia de nombre, SKU y precio. La confirmación se señala distinto en cada camino: query string (`?sent=1&email=`) en el carrito, sesión (`quotation_sent`) en el detalle.
+- **Precios**: usar `Product.effective_price` (respeta `sale_price`), no `price`. Las respuestas JSON de `home/views.py` se serializan a mano, así que un campo nuevo no aparece solo. Se muestran sin decimales y con coma de miles: filtro `miles` (`{% load price_tags %}`) en templates, `Math.round(...).toLocaleString('en-US')` en JS y `:,.0f` en los correos.
 - **Filtros públicos**: `/productos/` usa `?categories=1,2&brands=3&q=`; el listado del panel usa `?category=&brand=` en singular. `ProductsView` y `ProductFilterAPIView` repiten la misma lógica de filtrado y deben cambiar juntas.
 - **Stock**: `inventory/signals.py` ajusta `Product.stock` solo al **crear** un `StockMovement`; editarlo o borrarlo no revierte nada. La validación de stock insuficiente está en `StockMovementForm`, no en el modelo.
 - **Context processors**: `applications/procesors.py` (así escrito) inyecta `whatsapp_number`, `nav_categories` y `header_cart_count` en todos los templates; se registran en `catalogo2026/settings.py`.
@@ -62,6 +62,8 @@ El rol está en `User.occupation` (`'0'` Administrador, `'1'` Ventas, `'2'` Clie
 ### Templates
 
 Todos están en `templates/` (raíz), no dentro de las apps. `base.html` define bloques vacíos y cada área tiene su base: `home/base_home.html`, `products/base_products.html`, `users/base_users.html` y `users/base_panel.html` (sidebar + bloque `panel_content`).
+
+`static/css/theme.css`, cargado en `base.html`, define la paleta (`--web-*`) y sobrescribe las variables de Bootstrap: usar esas variables, no colores sueltos.
 
 `static/css/product-card.css` contiene también los estilos del footer: un template público nuevo debe cargarlo en `{% block extra_css %}` o el footer sale sin estilo.
 

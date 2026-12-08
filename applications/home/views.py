@@ -202,6 +202,7 @@ class ProductSearchAPIView(View):
                 'name': p.name,
                 'slug': p.slug,
                 'price': str(p.price),
+                'effective_price': str(p.effective_price),
                 'stock': p.stock,
                 'image_main': p.image_main.url if p.image_main else '',
                 'category': p.category.name,

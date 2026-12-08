@@ -5,6 +5,7 @@ from django.db.models import Count, Prefetch, Q
 from django.http import HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404
 from django.urls import reverse, reverse_lazy
+from django.utils.html import escape
 from django.views.generic import DetailView, FormView, ListView, TemplateView, View
 
 from applications.products.models import Brand, Category, Product
@@ -117,17 +118,17 @@ class QuotationCreateFromCartView(FormView):
 
         total = sum(qty * product.effective_price for product in products for qty in [cart.get(str(product.pk), 0)] if qty > 0)
         rows_html = ''.join(
-            f'<tr><td>{p.name}</td><td>{p.sku}</td><td style="text-align:center">{cart.get(str(p.pk), 0)}</td>'
+            f'<tr><td>{escape(p.name)}</td><td>{escape(p.sku)}</td><td style="text-align:center">{cart.get(str(p.pk), 0)}</td>'
             f'<td style="text-align:right">S/ {p.effective_price:,.0f}</td>'
             f'<td style="text-align:right">S/ {cart.get(str(p.pk), 0) * p.effective_price:,.0f}</td></tr>'
             for p in products if cart.get(str(p.pk), 0) > 0
         )
         html = f"""
         <h2>Nueva cotización</h2>
-        <p><strong>Cliente:</strong> {quotation.customer_name}<br>
-        <strong>Email:</strong> {quotation.customer_email}<br>
-        <strong>Teléfono:</strong> {quotation.customer_phone}</p>
-        <p><strong>Notas:</strong><br>{quotation.notes or '—'}</p>
+        <p><strong>Cliente:</strong> {escape(quotation.customer_name)}<br>
+        <strong>Email:</strong> {escape(quotation.customer_email)}<br>
+        <strong>Teléfono:</strong> {escape(quotation.customer_phone)}</p>
+        <p><strong>Notas:</strong><br>{escape(quotation.notes or '—')}</p>
         <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%">
         <thead style="background:#eee"><tr>
         <th>Producto</th><th>SKU</th><th>Cant</th><th>P.U.</th><th>Subtotal</th>
@@ -216,16 +217,16 @@ class CreateQuotationView(FormView):
 
         html = f"""
         <h2>Nueva cotización</h2>
-        <p><strong>Cliente:</strong> {quotation.customer_name}<br>
-        <strong>Email:</strong> {quotation.customer_email}<br>
-        <strong>Teléfono:</strong> {quotation.customer_phone}</p>
-        <p><strong>Notas:</strong><br>{quotation.notes or '—'}</p>
+        <p><strong>Cliente:</strong> {escape(quotation.customer_name)}<br>
+        <strong>Email:</strong> {escape(quotation.customer_email)}<br>
+        <strong>Teléfono:</strong> {escape(quotation.customer_phone)}</p>
+        <p><strong>Notas:</strong><br>{escape(quotation.notes or '—')}</p>
         <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%">
         <thead style="background:#eee"><tr>
         <th>Producto</th><th>SKU</th><th>Cant</th><th>P.U.</th><th>Subtotal</th>
         </tr></thead>
         <tbody>
-        <tr><td>{product.name}</td><td>{product.sku}</td><td style="text-align:center">{form.cleaned_data['quantity']}</td>
+        <tr><td>{escape(product.name)}</td><td>{escape(product.sku)}</td><td style="text-align:center">{form.cleaned_data['quantity']}</td>
         <td style="text-align:right">S/ {up:,.0f}</td>
         <td style="text-align:right">S/ {form.cleaned_data['quantity'] * up:,.0f}</td></tr>
         </tbody>
