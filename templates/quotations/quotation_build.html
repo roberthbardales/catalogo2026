@@ -159,10 +159,23 @@
         });
     }
 
+    function collapseRow(btn, done) {
+        var row = btn.closest('.cart-row');
+        if (!row.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+        var height = row.offsetHeight + 'px';
+        row.style.overflow = 'hidden';
+        row.animate([
+            { height: height, opacity: 1, transform: 'none' },
+            { height: height, opacity: 0, transform: 'translateX(40px)', offset: 0.55 },
+            { height: '0px', paddingTop: 0, paddingBottom: 0, borderBottomWidth: 0, opacity: 0, transform: 'translateX(40px)' }
+        ], { duration: 350, easing: 'ease', fill: 'forwards' }).onfinish = done;
+    }
+
     document.querySelectorAll('.remove-from-cart').forEach(function(btn) {
         btn.addEventListener('click', function() {
-            this.disabled = true;
-            toggleCart(this.dataset.productId, 'remove', reloadPage);
+            var self = this;
+            self.disabled = true;
+            toggleCart(self.dataset.productId, 'remove', function() { collapseRow(self, reloadPage); });
         });
     });
 
@@ -175,8 +188,13 @@
 
     document.querySelectorAll('.qty-down').forEach(function(btn) {
         btn.addEventListener('click', function() {
-            this.disabled = true;
-            toggleCart(this.dataset.productId, 'decrement', reloadPage);
+            var self = this;
+            var isLast = self.closest('.cart-row').querySelector('.qty-display').textContent.trim() === '1';
+            self.disabled = true;
+            toggleCart(self.dataset.productId, 'decrement', function() {
+                if (isLast) collapseRow(self, reloadPage);
+                else reloadPage();
+            });
         });
     });
 

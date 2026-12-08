@@ -233,11 +233,16 @@ document.addEventListener('DOMContentLoaded', function () {
             document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
         };
         setHeaderHeight();
-        window.addEventListener('resize', setHeaderHeight);
+        if (window.ResizeObserver) new ResizeObserver(setHeaderHeight).observe(header);
+        else window.addEventListener('resize', setHeaderHeight);
 
-        window.addEventListener('scroll', function () {
-            header.classList.toggle('scrolled', window.scrollY > 10);
-        });
+        // Dos umbrales: al encogerse la cabecera cambia el alto de la página y con uno solo parpadearía
+        var onScroll = function () {
+            if (window.scrollY > 80) header.classList.add('scrolled');
+            else if (window.scrollY < 20) header.classList.remove('scrolled');
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
     }
 });
 </script>

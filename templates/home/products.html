@@ -222,7 +222,7 @@
             grid.innerHTML = '<div class="card shadow-sm border-0"><div class="card-body p-5 text-center text-muted">No hay productos disponibles.</div></div>';
             return;
         }
-        var html = '<div class="row g-2 g-md-3 row-cols-2 row-cols-md-3 row-cols-lg-4" id="productCards">';
+        var html = '<div class="row g-2 g-md-3 row-cols-2 row-cols-md-3 row-cols-lg-4 cards-enter" id="productCards">';
         data.products.forEach(function(p) {
             var imgSrc = p.image_main || "{% static 'img/no-image.svg' %}";
             var img = '<div class="position-relative"><a href="/cotizacion/' + p.slug + '/" class="product-media"><img src="' + imgSrc + '" class="card-img-top" alt="" loading="lazy"></a>' + (p.on_sale ? '<span class="badge bg-danger position-absolute top-0 end-0 m-2">Oferta</span>' : '') + '</div>';
